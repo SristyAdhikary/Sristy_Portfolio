@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sristy Adhikary | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card: rgba(255, 255, 255, 0.92);
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #2563eb;
+            --accent-dark: #1d4ed8;
+            --border: #e2e8f0;
+            --badge-done: #dcfce7;
+            --badge-done-text: #166534;
+            --badge-prog: #fef3c7;
+            --badge-prog-text: #92400e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: linear-gradient(-45deg, #f8fafc, #eff6ff, #f0f9ff, #f5f3ff, #f8fafc);
+            background-size: 350% 350%;
+            animation: lightGradient 18s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes lightGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Subtle Animated Background Orbs */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.45;
+            animation: floatOrb 22s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 420px;
+            height: 420px;
+            background: #bfdbfe;
+            top: -120px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 380px;
+            height: 380px;
+            background: #a5f3fc;
+            bottom: -100px;
+            right: -80px;
+            animation-duration: 26s;
+            animation-delay: -6s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: #ddd6fe;
+            top: 42%;
+            left: 62%;
+            animation-duration: 24s;
+            animation-delay: -10s;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(55px, -35px) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-35px, 45px) scale(0.95);
+            }
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Nav */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(248, 250, 252, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-left: 18px;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        header {
+            padding: 60px 0 42px;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 36px;
+            flex-wrap: wrap-reverse;
+        }
+
+        .hero-text {
+            flex: 1 1 520px;
+        }
+
+        .hero-photo-wrap {
+            flex: 0 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-photo {
+            width: 220px;
+            height: 270px;
+            border-radius: 20px;
+            object-fit: cover;
+            object-position: center 12%;
+            /* border: 4px solid #ffffff;
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.18);
+      background: #e2e8f0; */
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--accent-dark);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 2.55rem;
+            line-height: 1.18;
+            margin-bottom: 12px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 640px;
+            margin-bottom: 24px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 36px 0;
+        }
+
+        h2 {
+            font-size: 1.48rem;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: 1.06rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        /* Timeline Route Map */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+            border-left: 2px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .stack-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .t-item {
+            position: relative;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .t-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+        }
+
+        .timeline .t-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 22px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid #f8fafc;
+        }
+
+        .t-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.84rem;
+            color: var(--accent-dark);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .t-school {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .t-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .doc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .doc-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .doc-chip:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Skills & Languages */
+        .skills-panel {
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .skills-sub {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .pill-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .pill-lang {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: var(--accent-dark);
+        }
+
+        /* Grid & Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .badge-done {
+            background: var(--badge-done);
+            color: var(--badge-done-text);
+        }
+
+        .badge-prog {
+            background: var(--badge-prog);
+            color: var(--badge-prog-text);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .note {
+            font-size: 0.8rem;
+            color: #92400e;
+            background: #fffbeb;
+            border-left: 3px solid #f59e0b;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .tech {
+            font-size: 0.75rem;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .card-links a {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+
+        .card-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Certifications */
+        .cert-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cert-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            color: var(--text);
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .cert-link:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+        }
+
+        .cert-meta {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .cert-action {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+            background: #eff6ff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 36px 20px;
+            margin-top: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 720px) {
+            h1 {
+                font-size: 1.95rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .actions {
+                justify-content: center;
+            }
+
+            .hero-photo {
+                width: 190px;
+                height: 235px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Subtle Animated Background Orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="logo">Sristy Adhikary</a>
+            <div class="nav-links">
+                <a href="#education">Route Map</a>
+                <a href="#experience">Training</a>
+                <a href="#skills">Skills</a>
+                <a href="#mca-projects">MCA Projects</a>
+                <a href="#bca-projects">BCA Projects</a>
+                <a href="#certifications">Certifications</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <span class="tag">MCA (Data Science) &bull; Full-Stack &amp; ML</span>
+                <h1>Hi, I'm Sristy Adhikary</h1>
+                <p class="subtitle">
+                    Final-year MCA candidate in Kolkata with a foundation in Python, SQL, Machine Learning, and
+                    Full-Stack Web Development. Focused on building practical web applications and data-driven
+                    solutions.
+                </p>
+                <div class="actions">
+                    <a href="Sristy_Adhikary_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">View /
+                        Download CV</a>
+                    <a href="https://www.linkedin.com/in/sristy-adhikary-a75066301" target="_blank" rel="noopener"
+                        class="btn btn-outline">LinkedIn</a>
+                    <a href="https://github.com/SristyAdhikary" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+                    <a href="mailto:adhikarysristy@gmail.com" class="btn btn-outline">Email Me</a>
+                </div>
+            </div>
+
+            <div class="hero-photo-wrap">
+                <img src="/profile-Photoroom.png" alt="Sristy Adhikary" class="hero-photo" />
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Academic Route Map -->
+        <section id="education">
+            <h2>Academic Route Map</h2>
+            <div class="timeline">
+                <div class="t-item">
+                    <div class="t-meta"><span>MCA (Pursuing)</span><span>2025 – 2027</span></div>
+                    <div class="t-school">Bhawanipur Global Campus (formerly NSHM Knowledge Campus, Kolkata)</div>
+                    <div class="t-desc">Master of Computer Applications &bull; Current CGPA: <strong>7.32</strong></div>
+                </div>
+
+                <div class="t-item">
+                    <div class="t-meta"><span>BCA</span><span>2022 – 2025</span></div>
+                    <div class="t-school">Guru Nanak Institute of Technology (MAKAUT, WB)</div>
+                    <div class="t-desc">Bachelor of Computer Applications &bull; CGPA: <strong>7.56</strong></div>
+                    <div class="doc-links">
+                        <a href="/bca_degree_certificate.pdf" target="_blank" rel="noopener" class="doc-chip">View
+                            Degree Certificate &#8599;</a>
+                    </div>
+                </div>
+
+                <div class="t-item">
+                    <div class="t-meta"><span>Higher Secondary (HS)</span><span>2021 – 2022</span></div>
+                    <div class="t-school">Baghbazar Multipurpose Girls' School (Govt. Sponsored) &bull; WBCHSE</div>
+                    <div class="t-desc">Score: <strong>85.2% (426/500)</strong> &bull; Overall Grade:
+                        <strong>A+</strong> (90 in Bengali, Nutrition &amp; Computer Application)</div>
+                    <div class="doc-links">
+                        <a href="HS_CERTIFICATE_2022.pdf" target="_blank" rel="noopener" class="doc-chip">View
+                            Certificate &#8599;</a>
+                        <a href="/HS_result.pdf" target="_blank" rel="noopener" class="doc-chip">View Marksheet
+                            &#8599;</a>
+                    </div>
+                </div>
+
+                <div class="t-item">
+                    <div class="t-meta"><span>Madhyamik Pariksha (MP)</span><span>2019 – 2020</span></div>
+                    <div class="t-school">Holy Child Institute for Girls &bull; WBBSE</div>
+                    <div class="t-desc">Score: <strong>72.29% (506/700)</strong> &bull; Overall Grade:
+                        <strong>A</strong></div>
+                    <div class="doc-links">
+                        <a href="/mp_certificate.pdf" target="_blank" rel="noopener" class="doc-chip">View Certificate
+                            &#8599;</a>
+                        <a href="/MP_result.pdf" target="_blank" rel="noopener" class="doc-chip">View Marksheet
+                            &#8599;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Training -->
+        <section id="experience">
+            <h2>Technical Training</h2>
+            <div class="stack-list">
+                <div class="t-item">
+                    <div class="t-meta"><span>Trainee Data Analyst &bull; Grade A++</span><span>Dec 2025 – May
+                            2026</span></div>
+                    <div class="t-school">PCS Global Pvt. Ltd., Kolkata</div>
+                    <div class="t-desc">
+                        Completed industrial training in Data Science &amp; Machine Learning focusing on
+                        <strong>Prediction on Customer Churning in the Telecom Domain</strong> using Python, Machine
+                        Learning, Power BI, and Excel.
+                    </div>
+                    <div class="doc-links">
+                        <a href="/pcs_global_certificate.jpeg" target="_blank" rel="noopener" class="doc-chip">View
+                            Training Certificate &#8599;</a>
+                    </div>
+                </div>
+
+                <div class="t-item">
+                    <div class="t-meta"><span>Full Stack Website Development &bull; Grade A (8
+                            Months)</span><span>Completed Oct 2024</span></div>
+                    <div class="t-school">ICUBE (ISO 9001:2015, MSME Certified), Kolkata</div>
+                    <div class="t-desc">
+                        Completed hands-on full-stack web development training covering <strong>HTML, CSS, Bootstrap,
+                            JavaScript, Node.js, and PHP</strong>.
+                    </div>
+                    <div class="doc-links">
+                        <a href="/fswd.pdf" target="_blank" rel="noopener" class="doc-chip">View Training Certificate
+                            &#8599;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills & Languages -->
+        <section id="skills">
+            <h2>Technical Skills &amp; Languages</h2>
+            <div class="skills-panel">
+                <div class="skills-sub">Technical Skills</div>
+                <div class="pill-wrap" style="margin-bottom: 18px;">
+                    <span class="pill">Python</span>
+                    <span class="pill">Machine Learning</span>
+                    <span class="pill">SQL / MySQL / RDBMS</span>
+                    <span class="pill">HTML &amp; CSS</span>
+                    <span class="pill">Bootstrap</span>
+                    <span class="pill">JavaScript</span>
+                    <span class="pill">Node.js</span>
+                    <span class="pill">PHP</span>
+                    <span class="pill">Power BI</span>
+                    <span class="pill">Excel / MS Office</span>
+                    <span class="pill">Problem Solving</span>
+                    <span class="pill">Communication</span>
+                </div>
+
+                <div class="skills-sub">Languages Known</div>
+                <div class="pill-wrap">
+                    <span class="pill pill-lang">English</span>
+                    <span class="pill pill-lang">Hindi</span>
+                    <span class="pill pill-lang">Bengali</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- MCA Projects -->
+        <section id="mca-projects">
+            <h2>MCA Projects</h2>
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>AGRISync</h3>
+                            <span class="badge badge-prog">In Progress</span>
+                        </div>
+                        <p>Farmer slot-booking, mandi queue management, and crop/rice quality grading platform. Built
+                            backend APIs, MySQL/SQLite integration, QR pass verification, Twilio/Bhashini IVR-SMS
+                            endpoints, and geolocation signup fields.</p>
+                        <div class="tech-list">
+                            <span class="tech">React</span><span class="tech">Node.js</span><span
+                                class="tech">MySQL</span><span class="tech">Twilio</span><span
+                                class="tech">Bhashini</span><span class="tech">ML</span>
+                        </div>
+                    </div>
+                    <div class="card-links">
+                        <a href="/Agri_Sync_Powerpoint.pdf" target="_blank" rel="noopener">View Presentation (PPT)</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>NEXUS-FLOW 2.0</h3>
+                            <span class="badge badge-prog">In Progress</span>
+                        </div>
+                        <p>Intelligent end-to-end hospital patient journey and telemetry concept combining reusable BLE
+                            5.0 beacon wristbands, QR verification, ESP32 zone nodes, and AI-powered wait-time,
+                            congestion, and bed availability prediction.</p>
+                        <div class="tech-list">
+                            <span class="tech">BLE 5.0</span><span class="tech">ESP32</span><span class="tech">QR
+                                Code</span><span class="tech">HIS</span><span class="tech">AI / Python</span>
+                        </div>
+                    </div>
+                    <div class="card-links">
+                        <a href="nexus_flow_presentation.pptx" target="_blank" rel="noopener">View Presentation (PPT)
+                            &#8599;</a>
+                    </div>
+                </div>
+
+                        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>Predicting Diabetes Risk with Supervised &amp; Bayesian Classifiers</h3>
+              <span class="badge badge-done">Completed</span>
+            </div>
+            <p>Machine learning classification project comparing supervised and Bayesian models for predicting diabetes risk, with focus on evaluation metrics including recall and confusion matrix analysis.</p>
+            <div class="tech-list">
+              <span class="tech">Python</span><span class="tech">Scikit-learn</span><span class="tech">Naive Bayes</span><span class="tech">Streamlit</span><span class="tech">ML</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://diabetes-risk-clinical-ai-4iofrjszczkwmtxzkwbuhe.streamlit.app/" target="_blank" rel="noopener">Live Demo &rarr;</a>
+            <a href="https://github.com/SristyAdhikary/diabetes-risk-clinical-ai" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>Telecom Customer Churn Prediction</h3>
+                            <span class="badge badge-done">Completed</span>
+                        </div>
+                        <p>End-to-end machine learning pipeline built during PCS Global training (Grade A++) to predict
+                            customer churn, paired with an interactive Streamlit app and Power BI dashboard.</p>
+                        <div class="tech-list">
+                            <span class="tech">Python</span><span class="tech">Scikit-learn</span><span
+                                class="tech">Streamlit</span><span class="tech">Power BI</span>
+                        </div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://telecom-churn-predictor-fpsdahbcquwkxeiotxxfgc.streamlit.app/" target="_blank"
+                            rel="noopener">Live Demo &rarr;</a>
+                        <a href="https://github.com/SristyAdhikary/telecom-churn-predictor" target="_blank"
+                            rel="noopener">GitHub</a>
+                    </div>
+
+                </div>
+
+                        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>JSP &amp; MySQL Product CRUD</h3>
+              <span class="badge badge-done">Completed</span>
+            </div>
+            <p>MCA Web Technology group mini-project implementing create, read, update, and delete operations on a MySQL PRODUCT inventory table.</p>
+            <div class="tech-list">
+              <span class="tech">JSP</span><span class="tech">MySQL</span><span class="tech">HTML/CSS</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/SristyAdhikary/ProductCRUD_Web" target="_blank" rel="noopener">GitHub &rarr;</a>
+          </div>
+        </div>
+
+        </section>
+
+        <!-- BCA Projects -->
+        <section id="bca-projects">
+            <h2>BCA Projects</h2>
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>ShareHeart – Social Media Platform</h3>
+                            <span class="badge badge-done">2025</span>
+                        </div>
+                        <p>Real-time social media web app for creating profiles, sharing posts, reacting, and sending
+                            friend requests—featuring AI-generated captions tailored to user posts.</p>
+                        <div class="note">Live UI accessible; AI caption API key has expired/been disabled for security.
+                        </div>
+                        <div class="tech-list">
+                            <span class="tech">HTML/CSS</span><span class="tech">Python</span><span class="tech">AI
+                                Caption API</span>
+                        </div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://shareheart.onrender.com" target="_blank" rel="noopener">Live Demo &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>Swiggy Clone – Online Food Ordering</h3>
+                            <span class="badge badge-done">2024</span>
+                        </div>
+                        <p>Full-stack online food ordering system supporting menu browsing, order placement, responsive
+                            UI, database handling, and Leaflet map integration.</p>
+                        <div class="tech-list">
+                            <span class="tech">HTML</span><span class="tech">CSS</span><span
+                                class="tech">JavaScript</span><span class="tech">PHP</span><span
+                                class="tech">SQL</span><span class="tech">Leaflet</span>
+                        </div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://swiggy-clone-7sxp.onrender.com/" target="_blank" rel="noopener">Live Demo
+                            &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications (Latest to Oldest, Clickable) -->
+        <section id="certifications">
+            <h2>Certifications &amp; Activities</h2>
+            <ul class="cert-list">
+                <li>
+                    <a href="/pcs_global_certificate.jpeg" target="_blank" rel="noopener" class="cert-link">
+                        <div>
+                            <strong>Trainee Data Analyst – Industrial Training (Grade A++)</strong><br>
+                            <span class="cert-meta">PCS Global Pvt. Ltd., Kolkata &bull; Dec 2025 – May 2026 (Issued
+                                June 1, 2026)</span>
+                        </div>
+                        <span class="cert-action">Open &#8599;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/agc_2026_certificate.png" target="_blank" rel="noopener" class="cert-link">
+                        <div>
+                            <strong>Analytics Global Conference 2026 (AGC2026) – Participation</strong><br>
+                            <span class="cert-meta">NSHM Institute of Computing and Analytics, Kolkata &bull; March
+                                13–14, 2026</span>
+                        </div>
+                        <span class="cert-action">Open &#8599;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/fswd.pdf" target="_blank" rel="noopener" class="cert-link">
+                        <div>
+                            <strong>Full Stack Website Development (8 Months, Grade A)</strong><br>
+                            <span class="cert-meta">ICUBE (ISO 9001:2015, MSME) &bull; October 30, 2024</span>
+                        </div>
+                        <span class="cert-action">Open &#8599;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tata_forage_certificate.jpeg" target="_blank" rel="noopener" class="cert-link">
+                        <div>
+                            <strong>Data Visualization Certification</strong><br>
+                            <span class="cert-meta">Tata Forage &bull; 2024</span>
+                        </div>
+                        <span class="cert-action">Open &#8599;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/industrial_visit_2023.pdf" target="_blank" rel="noopener" class="cert-link">
+                        <div>
+                            <strong>Industrial Visit &amp; Industry Orientation</strong><br>
+                            <span class="cert-meta">Euphoria GenX / T-Web Exponent Services Pvt. Ltd. &bull; 2023</span>
+                        </div>
+                        <span class="cert-action">Open &#8599;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/c3(blood donation).jpg" target="_blank" rel="noopener" class="cert-link">
+                        <div>
+                            <strong>Voluntary Blood Donation Camp Organizer</strong><br>
+                            <span class="cert-meta">Guru Nanak Institute of Technology (GNIT) &bull; 2023</span>
+                        </div>
+                        <span class="cert-action">Open &#8599;</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sristy Adhikary &bull; Kolkata, West Bengal, India</p>
+        <p style="margin-top:6px;">
+            <a href="mailto:adhikarysristy@gmail.com">adhikarysristy@gmail.com</a> |
+            <a href="tel:+917439503448">+91 7439503448</a> |
+            <a href="https://www.linkedin.com/in/sristy-adhikary-a75066301" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+    </footer>
+
+</body>
+
+</html>
